@@ -1,0 +1,584 @@
+% Compile with pdfLaTeX (twice) or Tectonic. No external TeX inputs.
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=30mm,right=30mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Symmetric Galois groups for five consecutive set-partition polynomials},
+            pdfauthor={xiongxiongtang}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\vp}{v_p}
+\newcommand{\vq}{v_q}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Symmetric Galois groups for five consecutive\\ set-partition polynomials}
+\author{xiongxiongtang}
+\date{\small Research draft \enspace|\enspace December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(P_n(t)\) enumerate the set partitions of \(\{1,\ldots,n\}\) by the
+number of blocks of size at least five. We construct infinitely many
+degrees \(m\) for which all five polynomials \(P_{5m},\ldots,P_{5m+4}\)
+have Galois group \(S_m\) over \(\Q\). All five indices can be required
+to be composite. Among the five splitting fields, at least eight of
+the ten pairs are linearly disjoint over \(\Q\). For \(m=5\) the joint
+group is exactly \(S_5^5\). The construction uses a congruence from a
+cyclic action on labels to exclude factors of degree at most two, and
+a second prime at which all five polynomials have a large Eisenstein
+factor after reciprocation. The inertia and Frobenius actions at that
+prime determine the individual groups and distinguish quadratic subfields.
+\end{abstract}
+
+\section{Introduction}
+
+Write \(\Pi_n\) for the set of unordered partitions of the labelled set
+\([n]=\{1,\ldots,n\}\). For a threshold \(d\ge2\), put
+\[
+ P_{n,d}(t)=\sum_{\pi\in\Pi_n}t^{\,\#\{C\in\pi:\ |C|\ge d\}},
+ \qquad P_{0,d}(t)=1 .
+\]
+The degree is \(\lfloor n/d\rfloor\). Zhan studied recursions for this
+statistic \cite{zhan}, and Alexandersson asked whether these polynomials
+have only real zeros for every threshold \cite{alex}. For thresholds five
+through eight, Fang's preprint states an all-row interlacing theorem
+\cite[Theorem~5]{fang}. Here we consider the permutation action on the
+roots over \(\Q\). Even when the roots are all real, this action can
+be the full symmetric group.
+
+Fix \(d=5\) and abbreviate \(P_n=P_{n,5}\). The indices \(5m,\ldots,5m+4\)
+are exactly the five indices with degree \(m\). Write \(K_j\) for the
+splitting field of \(P_{5m+j}\) in a fixed algebraic closure of \(\Q\),
+and let \(\Delta_j=\disc(P_{5m+j})\), for \(0\le j\le4\).
+
+\begin{theorem}\label{thm:main}
+There is a set \(\mathcal M\) of positive integers such that, for each
+\(m\in\mathcal M\), all five indices \(5m,\ldots,5m+4\) are composite
+and all five polynomials are irreducible over \(\Q\), with Galois
+group \(S_m\) in its natural action. For all sufficiently large \(X\),
+\[
+ \#\{m\in\mathcal M:5m+4\le X\}\ \gg\ X/\log X .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:fields}
+For the set \(\mathcal M\) constructed in Theorem~\ref{thm:main},
+at least eight of the ten pairs \(K_i,K_j\), \(i<j\), are linearly
+disjoint over \(\Q\). The group
+\(\Gal(K_0K_1K_3/\Q)\) has index at most two in \(S_m^3\).
+Separately, at \(m=5\) one has
+\(\Gal(K_0K_1K_2K_3K_4/\Q)=S_5^5\).
+\end{theorem}
+
+The two primes in the proof play different roles. A fixed prime \(q\)
+allows us to transfer information from five quintics to rows of
+unbounded degree. A varying prime \(p=5m-2\) acts on all but two to six
+of the labels. Modulo \(p\) the five rows collapse to three linear and
+two quadratic polynomials. This leaves room for a proper rational
+factor of degree at most two, precisely the possibility the first
+prime excludes. The same distinction between linear and quadratic
+reductions later separates six pairs of splitting fields.
+
+\section{Excluding factors of degree one and two}
+
+\subsection{Two cyclic actions on labels}
+
+If a cyclic group of prime-power order acts on partitions by relabelling,
+all nontrivial orbit sizes are divisible by that prime. The weight of a
+partition is constant on each orbit. The following congruences
+specialize Carlitz's congruences for the complete Bell polynomials
+\cite{carlitz,gessel}. In Gessel's weighted notation
+\cite[\S\S5--6]{gessel}, give a block of size \(i\) weight \(1\) for
+\(i<d\) and weight \(t\) for \(i\ge d\). We include the orbit count
+because the linear and quadratic reductions below use its individual
+terms.
+
+\begin{lemma}\label{lem:cycle}
+For a prime \(\ell\ge d\ge2\) and \(u\ge0\),
+\begin{align}
+ P_{u+\ell,d}(t)&\equiv P_{u,d}(t)+
+          t\sum_{i=0}^u\binom ui P_{i,d}(t)\pmod\ell, \label{eq:onecycle}\\
+ P_{u+\ell^2,d}(t)&\equiv P_{u+\ell,d}(t)+t^\ell P_{u,d}(t)
+          \pmod\ell . \label{eq:twocycle}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let the new labels form one regular cyclic orbit and fix the old labels.
+On the new labels an invariant equivalence relation has as its classes
+the cosets of a subgroup: translation invariance determines all classes
+from the one containing the identity. If any class meets an old label,
+invariance forces the whole orbit into that class.
+
+For an orbit of size \(\ell\), the new labels may all be singletons,
+contributing \(P_{u,d}\), or all lie in one large block. In the latter
+case choose the \(i\) old labels outside that block and partition them
+freely. This gives \eqref{eq:onecycle}. For an orbit of size \(\ell^2\)
+the same two possibilities carry exactly the same weights. There is one
+additional subgroup, whose cosets form \(\ell\) blocks of size \(\ell\).
+Those blocks are disjoint from the old labels and contribute
+\(t^\ell P_{u,d}\). This proves \eqref{eq:twocycle}.
+\end{proof}
+
+\subsection{A fixed auxiliary prime}
+
+Set \(q=54331\) and \(N=q^{2q}-1\). The finite input is as follows.
+Rows are computed from \(P_{0,d}=1\) by choosing the block of a
+distinguished label:
+\begin{equation}\label{eq:count}
+ P_{n,d}(t)=\sum_{b=1}^n\binom{n-1}{b-1}
+                 t^{\,\mathbf1_{\{b\ge d\}}}P_{n-b,d}(t).
+\end{equation}
+For a quintic \(f\) retaining its degree modulo a prime \(\ell\), denote
+by \(D_\ell(f)\) the pair of degrees of its greatest common divisors with
+\(t^\ell-t\) and \(t^{\ell^2}-t\) in \(\F_\ell[t]\). The entries in
+Table~\ref{tab:seed} follow from \eqref{eq:count}, modular powering and
+the Euclidean algorithm.
+
+\begin{table}[htbp]
+\centering
+\caption{The five quintics \(f=P_n\). The last column will also
+determine their individual Galois groups.}\label{tab:seed}
+\begin{tabular}{rrrrr}
+\toprule
+\(n\)&\(\lc(f)\bmod q\)&\(D_q(f)\)&\(\ell\)&\(D_\ell(f)\)\\
+\midrule
+25 & 52065 & \((0,0)\)& 31 & \((0,2)\)\\
+26 & 36870 & \((0,0)\)& 67 & \((0,2)\)\\
+27 & 22738 & \((0,0)\)& 29 & \((0,2)\)\\
+28 & 7332  & \((0,0)\)&101 & \((0,2)\)\\
+29 & 22632 & \((0,0)\)& 31 & \((0,2)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A reducible quintic has a factor of degree one or two. Since
+\(t^{q^2}-t\) contains every monic irreducible polynomial over \(\F_q\)
+of either degree, the five quintics are irreducible modulo \(q\).
+
+\begin{lemma}\label{lem:period}
+Let \(m\ge5\) satisfy \(m\equiv5\pmod{qN}\). Then, for each
+\(0\le j\le4\) and \(a\in\F_{q^2}\),
+\[
+                         P_{5m+j}(a)=P_{25+j}(a)\ne0
+                         \quad\text{in }\F_{q^2}.
+\]
+\end{lemma}
+\begin{proof}
+Write \(5m+j=b+qM\) with \(b=25+j\). Then \(N\mid M\).
+For \(a\ne0\) let \(U_h=P_{b+qh}(a)\). By \eqref{eq:twocycle},
+\(U_{h+q}=U_{h+1}+a^q U_h\). Each root \(\beta\) of
+\(X^q-X-a^q\) satisfies
+\(\beta^{q^2}=\beta+a^q+a\), with \(a^q+a\in\F_q\). Iterating the
+\(q^2\)-power map \(q\) times shows that \(\beta\in\F_{q^{2q}}^\times\).
+The roots are simple, so \(X^q-X-a^q\) divides \(X^N-1\). Applying
+this divisibility to the forward shift on \(U_h\) gives \(U_M=U_0\).
+For \(a=0\), equation \eqref{eq:onecycle} gives period \(q\) in the
+row index directly. Table~\ref{tab:seed} supplies nonvanishing in
+both cases.
+\end{proof}
+
+\subsection{Controlling denominators}
+
+We must also exclude algebraic roots whose denominators involve \(q\).
+Put
+\[
+ A(z)=\sum_{i=1}^4\frac{z^i}{i!},\qquad
+ D(z)=\sum_{i\ge0}\frac{5!}{(5+i)!}z^i,\qquad
+ H_j(x)=[z^j]e^{A(z)}D(z)^x .
+\]
+The truncated binomial expansion for \(D^x\) makes \(H_j\) a rational
+polynomial of degree at most \(j\). For \(n=5m+j\) let
+\(a_k=[t^k]P_n(t)\), suppressing the row index. The exponential formula
+for labelled partitions gives the bivariate generating function
+\(\exp(A(z)+t z^5D(z)/5!)\). Consequently,
+\begin{equation}\label{eq:coeff}
+ a_{m-h}=\frac{n!}{(5!)^{m-h}(m-h)!}
+       [z^{5h+j}]\,e^{A(z)}D(z)^{m-h},\qquad 0\le h\le m .
+\end{equation}
+
+\begin{proposition}\label{prop:small}
+For the integers \(m\) of Lemma~\ref{lem:period}, none of the five
+polynomials \(P_{5m+j}\) has a rational irreducible factor of degree
+one or two.
+\end{proposition}
+\begin{proof}
+Normalize \(v_q(q)=1\). The coefficients of \(H_j\) are \(q\)-integral
+for \(j\le4\), as only factorials up to \(9!\) and binomial polynomials
+of order at most four enter. Thus \(H_j(m)\equiv H_j(5)\pmod q\).
+The latter is a unit by \eqref{eq:coeff} and the leading coefficients
+in Table~\ref{tab:seed}.
+
+For each \(i\ge0\), \(v_q([z^i]D)\ge-i/(q-5)\). For \(i<q-5\)
+this follows from integrality, and for \(i\ge q-5\) it follows from
+\[
+ v_q((5+i)!)\le (i+4)/(q-1)\le i/(q-5).
+\]
+The same lower bound holds for \([z^i]e^A\), since
+\(i![z^i]e^A\) counts partitions with all blocks of size at most four.
+The bound is preserved by multiplication of series. On dividing
+\eqref{eq:coeff} by its case \(h=0\), the extra factorial multiplier
+\((5!)^h m!/(m-h)!\) is integral. Hence
+\begin{equation}\label{eq:vq}
+ v_q(a_{m-h}/a_m)\ge-\frac{5h+j}{q-5}>-\frac h2
+ \qquad(1\le h\le m).
+\end{equation}
+Suppose that \(\alpha\) is a root of degree at most two over \(\Q\).
+Choose a place of \(\Q(\alpha)\) above \(q\), retaining the same
+normalization. If \(v_q(\alpha)<0\), the ramification index is at most
+two, so \(v_q(\alpha)\le-1/2\). By \eqref{eq:vq} the leading term
+\(a_m\alpha^m\) then has strictly smaller valuation than every other
+term. Their sum cannot vanish. If \(v_q(\alpha)\ge0\), its residue lies
+in \(\F_{q^2}\) and would be a zero of \(P_{5m+j}\) there, contrary
+to Lemma~\ref{lem:period}.
+\end{proof}
+
+\section{One prime for five symmetric groups}
+
+\subsection{The progression and its five reductions}
+Keep \(q,N\) as in Section~2. Take a prime \(p\) satisfying
+\begin{align}
+ p&\equiv23\pmod{5qN},\qquad p\equiv-2\pmod7,\label{eq:crt}\\
+ p&\equiv1\pmod{13},\qquad p\equiv1\pmod{59},\qquad
+ p\equiv2\pmod{139},\qquad p\equiv1\pmod{6397}.\nonumber
+\end{align}
+These conditions define a reduced residue class. Modulo the primes
+\(7,13,23,59,139,6397\), the respective residues of \(q^{2q}\) are
+\(2,3,4,22,29,81\). Thus each prime is coprime to \(qN\).
+Set \(m=(p+2)/5\). The first condition gives \(m\equiv5\pmod{qN}\),
+so Proposition~\ref{prop:small} applies for all sufficiently large
+\(p\) in the class. From \(40\mid N\) and the condition at 7 one gets
+\begin{equation}\label{eq:m}
+                     m\equiv5\pmod8,\qquad 35\mid m .
+\end{equation}
+Also \(3\mid N\), and hence \(p\equiv23\pmod{60}\).
+
+For \(0\le j\le4\) write \(n=5m+j=p+r\), where \(r=2+j\).
+Equation \eqref{eq:onecycle} with \(\ell=p\) gives \(P_n\equiv R_r\bmod p\),
+where \(R_r=P_r+t\sum_{i=0}^r\binom riP_i\). Table~\ref{tab:local}
+records these reductions together with the nonvanishing constants for
+the top coefficients. The latter are obtained by expanding
+\(e^A(1+(D-1))^{2/5}\) through degree four.
+
+\begin{table}[htbp]
+\centering
+\caption{Data at \(p=5m-2\). Each \(R_r\) is given over \(\Z\).}
+\label{tab:local}
+\begin{tabular}{rrll}
+\toprule
+\(j\)&\(r\)&\(R_r(t)\)&\(H_j(2/5)\)\\
+\midrule
+0&2&\(2+5t\)&\(1\)\\
+1&3&\(5+15t\)&\(16/15\)\\
+2&4&\(15+52t\)&\(751/700\)\\
+3&5&\(51+203t+t^2\)&\(171371/189000\)\\
+4&6&\(196+871t+13t^2\)&\(27279751/39690000\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The quadratic discriminants are \(5\cdot59\cdot139\) and
+\(3^2\cdot13\cdot6397\). Both are squares modulo \(p\). For the first,
+quadratic reciprocity gives
+\[
+  (5\cdot59\cdot139\mid p)=(p\mid5)(p\mid59)(p\mid139)
+                            =(-1)(1)(-1)=1 ,
+\]
+where \((a\mid p)\) denotes the Legendre symbol. The two reciprocity
+signs for \(59,139\equiv3\bmod4\) cancel. For the second, both
+\(13\) and \(6397\) are \(1\bmod4\), and \(p\) is \(1\) modulo both.
+Thus for \(p\) sufficiently large the reduction has \(k=\deg R_r\)
+distinct nonzero roots in \(\F_p\), with \(k=1,1,1,2,2\), respectively.
+Furthermore \(m\equiv2/5\bmod p\), so \(H_j(m)\) is a \(p\)-unit by
+Table~\ref{tab:local}, after excluding finitely many \(p\). Since
+\(m<p\le n<2p\), equation \eqref{eq:coeff} yields
+\begin{equation}\label{eq:valtop}
+                  v_p([t^m]P_{5m+j})=1 \quad (0\le j\le4).
+\end{equation}
+
+\subsection{From the local factors to the global group}
+
+\begin{lemma}\label{lem:inertia}
+Suppose that \(f\in\Z[t]\) has degree \(m<p\), that \(f(0)\) is
+a \(p\)-unit and \(v_p(\lc(f))=1\). Suppose that its reduction modulo
+\(p\) has degree \(k\), with \(k\) distinct nonzero roots in \(\F_p\),
+and \(1\le k<m-1\). Then the monic reciprocal
+\(Y^mf(1/Y)/f(0)\) has \(k\) linear factors over \(\Q_p\) and one
+Eisenstein factor of degree \(m-k\). In its action on the roots,
+a generator of inertia is an \((m-k)\)-cycle fixing the other \(k\) points.
+\end{lemma}
+\begin{proof}
+Reduction of the reciprocal gives \(Y^{m-k}\) times \(k\) distinct
+linear factors with unit constant terms. Hensel's lemma lifts this
+coprime factorization over \(\Z_p\). The remaining monic factor \(E\)
+reduces to \(Y^{m-k}\) and has constant coefficient of valuation one,
+since the other constant coefficients are units. Thus \(E\) is
+Eisenstein. It remains Eisenstein after every finite unramified
+extension, so inertia is transitive on its roots. The local splitting
+group embeds in \(S_m\), of order prime to \(p\). Its inertia is
+therefore tame and cyclic, and a generator acts as a single cycle.
+The linear roots are fixed throughout. We identify this local action
+with that of a decomposition group in the global splitting field.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use \eqref{eq:crt} and fix \(j\). Table~\ref{tab:local} and
+\eqref{eq:valtop} meet the hypotheses of Lemma~\ref{lem:inertia} for
+\(f=P_{5m+j}\). Any proper factorization over \(\Q\) would place the
+local Eisenstein factor in one global factor, leaving a factor of degree
+at most \(k\le2\) (taking reciprocals preserves degrees here).
+This contradicts Proposition~\ref{prop:small}. Hence the group
+\(G=\Gal(K_j/\Q)\) acts transitively.
+
+The action is primitive. In a nontrivial system of blocks, each block
+has size at most \(m/2\). The support of the long cycle has more than
+\(m/2\) points, so it meets more than one block. The blocks it meets
+form one cycle of blocks of length greater than one, and every point
+in their union is moved. The \(k\) fixed points are consequently a
+union of whole blocks. The block size must divide both \(m\) and \(k\),
+contrary to \(\gcd(m,k)=1\).
+
+Apply Jones's classification \cite[Theorem~1.2]{jones}. For a primitive
+group containing a cycle fixing one point, the exceptional degrees
+for containment of \(A_m\) are prime powers, a prime plus one, and
+\(12,24\). Here \(m\) is odd, divisible by \(35\), and sufficiently large.
+For a cycle fixing two points the exceptional degree has the form
+one plus a prime power. But \(m-1\equiv4\bmod8\) and \(m-1>4\),
+so it is not a prime power. Thus \(A_m\subseteq G\) in all five rows.
+
+For \(k=1\) the inertia cycle has even length \(m-1\) and is an odd
+permutation. For \(k=2\) put \(L=m-2\equiv3\bmod8\). Let \(\tau\)
+generate tame inertia and lift arithmetic Frobenius to the decomposition
+group. Conjugation sends \(\tau\) to \(\tau^p\)
+\cite[\S0.3.2]{fontaine}. After identifying the long orbit with
+\(\Z/L\Z\) so that \(\tau\) acts by translation by 1, the lift acts
+on this orbit by \(x\mapsto px+b\). It fixes the two remaining roots
+because they are rational over \(\Q_p\). Translations on \(\Z/L\Z\)
+are even and \(p=5L+8\). Multiplication by 8 is the third power of
+the doubling permutation, so the two have the same sign. Write
+\(L=2v+1\). Doubling lists the residues in the order
+\(0,2,\ldots,2v,1,3,\ldots,2v-1\), with \(v(v+1)/2\) inversions.
+Since \(v\equiv1\bmod4\), this is odd. Frobenius thus supplies an odd
+permutation also for \(k=2\), proving \(G=S_m\).
+
+To impose compositeness, take five distinct primes \(\ell_j>7\) outside
+the modulus in \eqref{eq:crt} and require
+\(p\equiv-(2+j)\bmod\ell_j\) for \(0\le j\le4\). The resulting class
+is still reduced. For all sufficiently large primes in it,
+\(5m+j=p+2+j\) is a multiple of \(\ell_j\) exceeding \(\ell_j\).
+Take \(\mathcal M\) to be the corresponding values of \(m\), omitting
+the finite exceptions above. The prime number theorem in arithmetic
+progressions \cite[Theorem~4.12]{kedlaya}, applied to this fixed
+modulus and \(p\le X-6\), gives the stated lower bound.
+\end{proof}
+
+\section{Intersections of the splitting fields}
+
+For \(m\ge5\) the only proper nontrivial normal subgroup of \(S_m\)
+is \(A_m\). Hence whenever \(\Gal(K_j/\Q)=S_m\), the unique quadratic
+subfield of \(K_j\) is \(B_j=\Q(\sqrt{\Delta_j})\). Every nontrivial Galois subextension
+of \(K_j/\Q\) contains \(B_j\). If \(B_i\ne B_j\), the intersection
+\(K_i\cap K_j\), being Galois over \(\Q\), must therefore be \(\Q\).
+For Galois extensions this is equivalent to linear disjointness.
+
+\subsection{The construction in unbounded degree}
+
+For \(m\in\mathcal M\), the inertia generator at \(p=5m-2\) has
+negative sign for \(j=0,1,2\) and positive sign for \(j=3,4\).
+The quadratic subfields of the first three rows ramify at \(p\),
+whereas those of the last two are unramified there. This proves
+disjointness for all six pairs meeting both sets of rows.
+To obtain two more pairs we distinguish the first two ramified
+quadratic subfields locally.
+
+\begin{lemma}\label{lem:squareclass}
+For \(j=0,1,2\), let \(E_j\) be the Eisenstein factor of the monic
+reciprocal from Lemma~\ref{lem:inertia}. In
+\(\Q_p^\times/\Q_p^{\times2}\) one has
+\[
+                 [\Delta_j]=[\disc E_j]=[E_j(0)] .
+\]
+Moreover \(E_1(0)/E_0(0)\) is a unit with nonsquare residue modulo \(p\).
+\end{lemma}
+\begin{proof}
+Reciprocation preserves the permutation action on the roots, and the
+remaining linear root is fixed, giving the first equality by the
+discriminant character. Put \(e=m-1\equiv4\bmod8\). If \(\beta\)
+is a root of \(E_j\), then \(v_p(\beta)=1/e\). In \(E'_j(\beta)\),
+the leading term \(e\beta^{e-1}\) has valuation \((e-1)/e\), and
+each other term has valuation at least one. The quotient
+\(E'_j(\beta)/(e\beta^{e-1})\) is therefore a principal unit. Its
+norm to \(\Q_p\) is a principal unit and hence a square for odd \(p\).
+In the formula
+\[
+ \disc E_j=(-1)^{e(e-1)/2}\mathrm{N}_{\Q_p(\beta)/\Q_p}(E'_j(\beta))
+\]
+the sign is positive, \(e^e\) is a square, and
+\(\mathrm{N}(\beta)=E_j(0)\) because \(e\) is even. As \(e-1\) is
+odd, this proves the second equality.
+
+Write \(a_{m,j}=[t^m]P_{5m+j}\) and \(b_j=[t]R_{2+j}\).
+The unit linear factor of the monic reciprocal has constant
+coefficient \(b_j/P_{5m+j}(0)\) modulo \(p\). Comparing constant terms,
+using \(v_p(a_{m,j})=1\), gives
+\[
+             E_j(0)/p\equiv (a_{m,j}/p)/b_j\pmod p .
+\]
+Here \(b_0=5,\ b_1=15\) and \eqref{eq:coeff} gives
+\(a_{m,1}/a_{m,0}=(p+3)H_1(m)/H_0(m)\). Using Table~\ref{tab:local},
+\[
+             E_1(0)/E_0(0)\equiv
+              3\cdot(16/15)\cdot(5/15)=16/15\pmod p .
+\]
+Since \(p\equiv23\bmod60\), one has \((3\mid p)=1\) and
+\((5\mid p)=-1\). The displayed residue is a nonsquare.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fields} for \(m\in\mathcal M\)]
+Lemma~\ref{lem:squareclass} distinguishes \(B_0\) and \(B_1\) already
+over \(\Q_p\). The field \(B_2\) must differ from at least one of
+them. Together with the six pairs distinguished by ramification,
+this gives at least eight linearly disjoint pairs.
+
+In particular \(K_0,K_1,K_3\) are pairwise linearly disjoint. The
+group of \(K_0K_1\) is \(S_m^2\). If \(K_3\subset K_0K_1\), there
+would be a surjection \(S_m^2\to S_m\). The images of the two factors
+are commuting normal subgroups of \(S_m\). One must equal \(S_m\),
+since all proper normal subgroups are contained in \(A_m\). The other
+is central and hence trivial. This forces \(K_3=K_0\) or \(K_3=K_1\),
+contradicting pairwise disjointness. It follows that \(K_3\cap K_0K_1\)
+is trivial or quadratic. Hence the index of the three-field group in
+\(S_m^3\) is at most two.
+\end{proof}
+
+\subsection{Five quintics with joint group \texorpdfstring{\(S_5^5\)}{S5 x S5 x S5 x S5 x S5}}
+At \(m=5\) the fields can be distinguished globally by a finite
+certificate. The second prime in each row of Table~\ref{tab:seed}
+gives the squarefree factorization type \((2,3)\): the two gcd degrees
+exclude linear factors and force a quadratic factor; the remaining
+cubic is irreducible. The squarefree factorization at \(q\) gives
+a 5-cycle. The Frobenius element of type \((2,3)\) has a transposition
+as its cube. Its conjugates under the 5-cycle give the edges of a
+connected graph on five points, and the corresponding transpositions
+generate \(S_5\). This proves \(\Gal(K_j/\Q)=S_5\) in every row.
+
+\begin{table}[htbp]
+\centering
+\caption{Discriminants of \(P_{25},\ldots,P_{29}\) modulo five primes.
+The unique quadratic nonresidue in each row is in bold.}
+\label{tab:discs}
+\begin{tabular}{rrrrrr}
+\toprule
+Prime&\(P_{25}\)&\(P_{26}\)&\(P_{27}\)&\(P_{28}\)&\(P_{29}\)\\
+\midrule
+457&\textbf{368}&107&306&133&338\\
+107&56&\textbf{32}&19&49&83\\
+73 &2&67&\textbf{5}&6&41\\
+137&1&50&32&\textbf{106}&136\\
+293&124&137&95&90&\textbf{120}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:fields}]
+Compute \(\disc f=\Res(f,f')/\lc(f)\) for the quintics modulo the
+primes in Table~\ref{tab:discs}. Euler's criterion gives a negative
+Legendre symbol only in the indicated column. Any nonempty product of
+the five discriminants is thus a nonsquare at a prime corresponding to
+one of its factors. Their square classes over \(\Q\) are independent.
+
+Adjoin the splitting fields one at a time. If the first \(s\) fields
+have joint group \(S_5^s\), their quadratic characters are precisely
+the products of the \(s\) coordinate sign characters. The quadratic
+field belonging to the next discriminant is absent by independence.
+A nontrivial intersection with the next \(S_5\)-field would contain its
+quadratic subfield. The intersection is therefore trivial, proving the
+induction step and the claimed direct product.
+\end{proof}
+
+\section{A remaining square-class question}
+
+For \(m\in\mathcal M\), the three quadratic subfields of \(K_0K_1\)
+are \(B_0,B_1\) and \(\Q(\sqrt{\Delta_0\Delta_1})\). The proof of
+Theorem~\ref{thm:fields} rules out the first two as subfields of \(K_3\).
+Consequently,
+\[
+ \Gal(K_0K_1K_3/\Q)= S_m^3
+ \quad\Longleftrightarrow\quad
+                  \Delta_0\Delta_1\Delta_3\notin\Q^{\times2}.
+\]
+There is a local obstruction to using the same prime \(p\) to decide
+this question. Lemma~\ref{lem:squareclass} shows that
+\(\Delta_0\Delta_1\) has the class of a nonsquare unit at \(p\).
+The extension \(B_3/\Q\) is unramified at \(p\), and its Frobenius
+is nontrivial by the parity calculation for \(k=2\). Thus \(\Delta_3\)
+has the same nonsquare unit class. The product of the three discriminants
+is always a square in \(\Q_p\). It remains open in this construction
+whether it is a nonsquare in \(\Q\) for infinitely many \(m\in\mathcal M\).
+
+\paragraph{Verification of the finite data.}
+The accompanying file \texttt{verify\_five\_rows.py} uses only the
+Python standard library. Run \texttt{python verify\_five\_rows.py}.
+It starts from the distinguished-block recurrence \eqref{eq:count},
+checks both gcd degrees for each quintic, computes the entries of
+Tables~\ref{tab:local} and~\ref{tab:discs}, and checks the congruence
+conditions used in \eqref{eq:crt}. The integer \(N\) enters these
+checks only through modular exponentiation.
+
+\paragraph{Draft provenance.}
+AI assistance was used in developing the arguments, preparing this
+manuscript and writing the finite verification program.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{alex}
+P. Alexandersson, \emph{Set partitions with big blocks---real-rooted
+polynomials?} MathOverflow, 17 January 2024.
+\href{https://mathoverflow.net/q/462360}{Question 462360}.
+
+\bibitem{carlitz}
+L. Carlitz, Arithmetic properties of the Bell polynomials,
+\emph{J. Math. Anal. Appl.} \textbf{15} (1966), 33--52.
+\href{https://doi.org/10.1016/0022-247X(66)90135-1}{doi:10.1016/0022-247X(66)90135-1}.
+
+\bibitem{fang}
+C. Fang, \emph{The real-rootedness threshold for set partitions counted
+by large blocks}, preprint, version 4, 2026.
+\href{https://hexagonmath.org/2611.01129v4}{Hexagon 2611.01129v4}.
+
+\bibitem{fontaine}
+J.-M. Fontaine and Y. Ouyang, \emph{Theory of \(p\)-adic Galois
+Representations}, lecture notes, \S0.3.2.
+\href{https://math.stanford.edu/~conrad/252Page/handouts/galoisrep.pdf}{Online edition}.
+
+\bibitem{gessel}
+I. M. Gessel, Combinatorial proofs of congruences, in \emph{Enumeration
+and Design} (D. M. Jackson and S. A. Vanstone, eds.), Academic Press,
+1984, 157--197.
+\href{https://people.brandeis.edu/~gessel/homepage/papers/combinatorial-congruences.pdf}{Author's copy}.
+
+\bibitem{jones}
+G. A. Jones, Primitive permutation groups containing a cycle,
+\emph{Bull. Aust. Math. Soc.} \textbf{89} (2014), 159--165.
+\href{https://doi.org/10.1017/S000497271300049X}{doi:10.1017/S000497271300049X}.
+
+\bibitem{kedlaya}
+K. S. Kedlaya, \emph{Notes on analytic number theory}, Chapter~4,
+Primes in arithmetic progressions.
+\href{https://kskedlaya.org/ant/chap-primes-in-ap.html}{Online edition}.
+
+\bibitem{zhan}
+J. Zhan, \emph{Polynomial recursions for counting big blocks in set
+partitions}, undergraduate thesis 2023:K17, Department of Mathematics,
+Stockholm University, 2023.
+\href{https://kurser.math.su.se/pluginfile.php/16103/mod_folder/content/0/2023/2023_K17_report.pdf}{University copy}.
+\end{thebibliography}
+\end{document}
